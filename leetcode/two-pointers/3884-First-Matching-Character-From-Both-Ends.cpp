@@ -1,10 +1,12 @@
 class Solution {
 public:
     int firstMatchingIndex(string s) {
-        for(int i=0;i<=s.length()/2;i++){
-            if(s[i]==s[s.length()-i-1]){
-                return i;
+        int low=0,high=s.length()-1;
+        while(low<=high){
+            if(s[low]==s[high]){
+                return low;
             }
+            low++,high--;
         }
         return -1;
     }
