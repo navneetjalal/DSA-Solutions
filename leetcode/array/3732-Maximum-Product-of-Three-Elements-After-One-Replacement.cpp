@@ -1,16 +1,24 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
+        int m=INT_MIN,sm=INT_MIN,temp;
         for(int i=0;i<nums.size();i++){
-            nums[i]=abs(nums[i]);
+            temp=abs(nums[i]);
+            if(temp>m){
+                sm=m;
+                m=temp;
+            }
+            else if(temp>sm){
+                sm=temp;
+            }
+
         }
-        sort(nums.begin(),nums.end());
-        if(nums[nums.size()-1]==0){
-            return 0;
-        }
+        // if(nums[nums.size()-1]==0){
+        //     return 0;
+        // }
         long long prod=100000;
-        prod*=nums[nums.size()-1];
-        prod*=nums[nums.size()-2];
+        prod*=m;
+        prod*=sm;
         return prod;
     }
 };
